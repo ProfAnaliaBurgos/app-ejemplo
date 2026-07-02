@@ -1,0 +1,279 @@
+
+    /* ==========================================================================
+       1. RESET UNIVERSAL (Modelo de Cajas)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       2. VARIABLES CSS (Design System / Identidad de la App)
+       ========================================================================== */
+    :root {
+      /* Colores Estratégicos (Estimulan el apetito y dan aspecto Premium) */
+      --color-marca: #ec1628;        /* Rojo principal (Llamados a la acción) */
+      --color-secundario: #ffa502;   /* Amarillo/Naranja (Detalles y ofertas) */
+      --color-fondo: #f1f2f6;        /* Gris claro para el fondo del celular */
+      --color-superficie: #ffffff;   /* Blanco para tarjetas y barras */
+      --color-texto: #2f3542;        /* Gris oscuro para títulos y legibilidad */
+      --color-texto-mutado: #747d8c; /* Gris medio para descripciones cortas */
+      
+      /* Fuentes y Bordes */
+      --fuente-app: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radio-tarjeta: 1rem;         /* 16px para esquinas redondeadas modernas */
+      --radio-boton: 0.5rem;         /* 8px para botones */
+      --gap-estandar: 1rem;          /* 16px para separaciones con Flexbox */
+    }
+
+    /* ==========================================================================
+       3. ESTRUCTURA GLOBAL DEL CELULAR
+       ========================================================================== */
+    body {
+      font-family: var(--fuente-app);
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.4;
+
+      /* Forzamos el comportamiento y aspecto de un teléfono en la pantalla */
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      
+      /* Flexbox Vertical para alinear Header, Main y Footer */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       4. ENCABEZADO (Header)
+       ========================================================================== */
+    .app-header {
+      background-color: var(--color-superficie);
+      padding: 1rem;
+      border-bottom: 1px solid #e4e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      /* Flexbox horizontal */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--color-marca);
+    }
+
+    .user-location {
+      font-size: 0.85rem;
+      color: var(--color-texto-mutado);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. CONTENEDOR PRINCIPAL (Main Scrollable)
+       ========================================================================== */
+    .app-main {
+      flex: 1; /* Ocupa todo el espacio elástico entre el header y el footer */
+      padding: var(--gap-estandar);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem; /* Separación marcada entre secciones */
+    }
+
+    /* Componente: Banner de Promoción */
+    .banner-promo {
+      background: linear-gradient(135deg, var(--color-marca), var(--color-secundario));
+      color: white;
+      padding: 1.25rem;
+      border-radius: var(--radio-tarjeta);
+    }
+
+    .banner-promo h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .banner-promo p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Títulos de secciones */
+    .seccion-titulo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ==========================================================================
+       6. CATEGORÍAS (Scroll Horizontal - Componente Premium)
+       ========================================================================== */
+    .contenedor-categorias {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto; /* Permite el deslizamiento con el dedo de izq a der */
+      padding-bottom: 0.5rem;
+      scrollbar-width: none; /* Oculta la barra de scroll en Firefox */
+    }
+    
+    .contenedor-categorias::-webkit-scrollbar {
+      display: none; /* Oculta la barra de scroll en Chrome/Safari */
+    }
+
+    .categoria-chip {
+      background-color: var(--color-superficie);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap; /* Evita que el texto se parta en dos líneas */
+      border: 1px solid #e4e7eb;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .categoria-activa {
+      background-color: var(--color-marca);
+      color: white;
+      border-color: var(--color-marca);
+    }
+
+    /* ==========================================================================
+       7. GRILLA DE PRODUCTOS (Cards)
+       ========================================================================== */
+    .lista-productos {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-estandar);
+    }
+
+    /* La Tarjeta de Producto */
+    .card-producto {
+      background-color: var(--color-superficie);
+      border-radius: var(--radio-tarjeta);
+      border: 1px solid #e4e7eb;
+      overflow: hidden; /* Corta la imagen para que respete los bordes redondeados */
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-imagen {
+      width: 100%;
+      height: 160px;
+      object-fit: cover; /* Hace que la imagen se adapte sin deformarse */
+    }
+
+    .card-info {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .producto-titulo {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .producto-precio {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--color-marca);
+    }
+
+    .producto-desc {
+      font-size: 0.85rem;
+      color: var(--color-texto-mutado);
+    }
+
+    /* Botón Agregar */
+    .btn-agregar {
+      font-family: inherit;
+      background-color: var(--color-marca);
+      color: white;
+      border: none;
+      padding: 0.6rem;
+      border-radius: var(--radio-boton);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       8. BARRA DE NAVEGACIÓN INFERIOR (Tab Bar)
+       ========================================================================== */
+    .app-nav-inferior {
+      background-color: var(--color-superficie);
+      border-top: 1px solid #e4e7eb;
+      padding: 0.75rem 0;
+      position: sticky;
+      bottom: 0;
+      z-index: 100;
+
+      /* Reparte los botones equitativamente en horizontal */
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--color-texto-mutado);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      
+      /* Alinea el icono arriba y el texto abajo */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link-activo {
+      color: var(--color-marca);
+    }
+
+    .nav-icono {
+      font-size: 1.3rem;
+    }
+
+    /* Componente Premium: Contenedor flotante del contador del carrito */
+    .badge-contenedor {
+      position: relative; /* Base para el posicionamiento absoluto del número */
+    }
+
+    .badge-contador {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      background-color: var(--color-secundario);
+      color: var(--color-texto);
+      font-size: 0.7rem;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      
+      /* Centra el número "0" perfectamente adentro del círculo */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
